@@ -1,0 +1,19 @@
+# Networking Module
+
+This module creates basic networking infrastructure for OCI.
+
+## Purpose
+- Create Virtual Cloud Network (VCN)
+- Set up public and private subnets
+- Configure internet gateway and routing
+- Provide network foundation for other resources
+
+## Resources Created
+- VCN with CIDR 10.0.0.0/16
+- Internet Gateway
+- Public subnet
+- Route tables and security lists
+
+## Outputs
+- VCN ID
+- Subnet IDs for use by other modules

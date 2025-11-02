@@ -71,3 +71,77 @@ Instructions on how to host webpage on Oracle Cloud
 - Connect via **Cloud Shell** if SSH is blocked.
 - **Stop** the instance when idle to save costs; your data and OS remain intact.
 
+## File Structure
+
+terraform-infrastructure/
+├── README.md
+├── .gitignore
+├── environments/
+│   ├── dev/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── terraform.tfvars
+│   ├── staging/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   ├── outputs.tf
+│   │   └── terraform.tfvars
+│   └── prod/
+│       ├── main.tf
+│       ├── variables.tf
+│       ├── outputs.tf
+│       └── terraform.tfvars
+├── modules/
+│   ├── networking/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   ├── compute/
+│   │   ├── main.tf
+│   │   ├── variables.tf
+│   │   └── outputs.tf
+│   └── database/
+│       ├── main.tf
+│       ├── variables.tf
+│       └── outputs.tf
+├── global/
+│   ├── iam/
+│   └── dns/
+└── scripts/
+    ├── deploy.sh
+    └── destroy.sh
+
+### Key principles:
+
+environments/ - Separate directories for dev/staging/prod
+modules/ - Reusable Terraform modules for different infrastructure components
+global/ - Shared resources across environments
+Each directory has its own state file and can be deployed independently
+
+### Usage
+
+```
+cd environments/dev
+terraform init
+terraform plan
+terraform apply
+
+cd environments/dev
+terraform destroy
+
+```
+
+Log in to Instance
+
+Need to use the metadata to login , if you cannot ssh in using the public and private key , this is from dev , main.tf 
+
+```
+  metadata = {
+    user_data = base64encode(<<-EOF
+      #!/bin/bash
+      echo 'opc:YourPassword123!' | chpasswd
+      EOF
+    )
+  }
+```

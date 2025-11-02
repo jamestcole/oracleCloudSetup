@@ -1,0 +1,18 @@
+# Global IAM Configuration
+
+This directory manages Identity and Access Management (IAM) resources.
+
+## Purpose
+- Create and manage user groups
+- Define access policies
+- Configure cross-environment permissions
+- Manage service accounts and API keys
+
+## Resources
+- IAM groups and users
+- Policies and permissions
+- Service principals
+- Cross-compartment access rules
+
+## Note
+These resources are typically shared across all environments.

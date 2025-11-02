@@ -1,0 +1,18 @@
+# Database Module
+
+This module creates database resources in OCI.
+
+## Purpose
+- Deploy Autonomous Database instances
+- Configure database networking and security
+- Provide managed database services
+
+## Resources Created
+- Autonomous Database (Always Free tier)
+- Database security configurations
+- Backup and maintenance policies
+
+## Features
+- Uses Always Free tier resources
+- Automatic scaling capabilities
+- Built-in security and backup
